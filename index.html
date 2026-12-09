@@ -154,74 +154,81 @@ Youson, M. (2026) '2026 regulations explained: All you need to know about F1's n
     </pre>
   </p>
 
-  <!-- Last commit time display -->
+ <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
   <div id="last-updated">Loading last update time...</div>
-
-  <!-- Verify Button -->
   <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
     Verify Last Modified Time
   </button>
 
-  <!-- Placeholder for total word count -->
-  <p id="totalWordCount"></p>
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <!-- ////////////////////////////// Word count display ////////////////////////////// -->
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <p id="totalWordCount">Total word count: 0</p>
   <hr>
 
   <script>
     async function getLastUpdatedTime() {
-      const username = 'FEPSFY7006661';
-      const repo = 'FY7006661';
-      const url = `https://api.github.com/repos/${username}/${repo}/commits?sha=main&per_page=1`;
+      const owner = 'FEPSFY6979962';
+      const repo = 'FY6979962';
+      const branch = 'main';
+      const url = `https://api.github.com/repos/${owner}/${repo}/commits?sha=${branch}&path=index.html&per_page=1`;
+      const display = document.getElementById('last-updated');
 
       try {
         const response = await fetch(url, {
-          headers: {
-            'Accept': 'application/vnd.github+json'
-          }
+          headers: { 'Accept': 'application/vnd.github+json' }
         });
 
         if (!response.ok) {
-          throw new Error(`GitHub API error: ${response.status}`);
+          throw new Error(`HTTP ${response.status}`);
         }
 
         const commits = await response.json();
-
         if (commits.length > 0) {
-          const lastCommitDate = new Date(commits[0].commit.committer.date);
-          document.getElementById('last-updated').textContent =
-            `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+          const date = commits[0].commit.committer.date;
+          const formattedDate = new Date(date).toLocaleString();
+          localStorage.setItem('cachedLastUpdated', formattedDate);
+          display.innerText = `Last Modified Time: ${formattedDate}`;
         } else {
-          document.getElementById('last-updated').textContent = 'No commits found.';
+          display.innerText = 'No commits found for index.html.';
         }
       } catch (error) {
-        console.error(error);
-        document.getElementById('last-updated').textContent =
-          'Error fetching update time.';
+        console.error('Error fetching update time:', error);
+        const cached = localStorage.getItem('cachedLastUpdated');
+        const fallback = cached || new Date(document.lastModified).toLocaleString();
+        display.innerText = `Last Modified Time: ${fallback}`;
       }
     }
 
-    async function verifyLastUpdatedTime() {
-      document.getElementById('last-updated').textContent = 'Verifying...';
-      await getLastUpdatedTime();
+    function verifyLastUpdatedTime() {
+      getLastUpdatedTime();
     }
 
+    // Function to calculate word count for a specified section
     function displayWordCount(sectionId) {
       const element = document.getElementById(sectionId);
       if (!element) return 0;
 
       const text = element.textContent.trim();
-      return text ? text.split(/\s+/).length : 0;
+      if (text === "") return 0;
+
+      const wordArray = text.split(/\s+/);
+      return wordArray.length;
     }
 
+    // Function to calculate and display total word count from selected sections
     function displayTotalWordCount() {
-      const introductionCount = displayWordCount('Introduction');
-      const analysisCount = displayWordCount('Analysis-and-Discussion');
-      const total = introductionCount + analysisCount;
+      const introductionCount = displayWordCount("Introduction_InText");
+      const analysisCount = displayWordCount("Analysis_InText");
+      const totalWordCount = introductionCount + analysisCount;
 
-      document.getElementById('totalWordCount').textContent =
-        `Total word count: ${total}`;
+      document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    // Run both functions safely when the page finishes loading
+    window.addEventListener('load', () => {
       getLastUpdatedTime();
       displayTotalWordCount();
     });
