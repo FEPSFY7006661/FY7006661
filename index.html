@@ -68,6 +68,7 @@
     <tr><td><a href="#Abstract">Abstract</a></td></tr>
     <tr><td><a href="#Introduction">Introduction</a></td></tr>
     <tr><td><a href="#Analysis-and-Discussion">Analysis and Discussion</a></td></tr>
+    <tr><td><a href="#Presentation">Presentation</a></td></tr>
     <tr><td><a href="#References">References</a></td></tr>
   </table>
   <hr>
@@ -133,6 +134,14 @@
     When lifting or braking the MGU-K applies electromagnetic resistance to the crankshaft, which slows the rear wheels. Then the MGU-K converts this kinetic energy into electrical,
     which is stored and is able to be deployed on the straights. The MGU-K does this by drawing energy from the electrical store and applying torque to the crankshaft, helping to drive the
     rear wheels (Honda, n.d.).</p>
+  </div>
+
+  <hr>
+  <h3 id="Presentation">Presentation: Investigating The Issues In Formula 1 2026</h3>
+  <div class="ex1">
+    <p>
+      <a href="Investigating%20The%20Issues%20In%20Formula%201%202026.pptx" target="_blank" rel="noopener noreferrer">Open or download the Formula 1 presentation</a>
+    </p>
   </div>
 
   <hr>
@@ -228,7 +237,7 @@ Available at: https://www.formula1.com/en/latest/article/2026-regulations-explai
       const text = element.innerText
         .replace(/\u00a0/g, ' ')
         .trim()
-        .replace(/[^\p{L}\p{N}'’-]+/gu, ' ');
+        .replace([^\p{L}\p{N}'’-]+/gu, ' ');
 
       return text ? text.split(/\s+/).filter(Boolean).length : 0;
     }
