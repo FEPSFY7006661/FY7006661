@@ -237,7 +237,7 @@ Available at: https://www.formula1.com/en/latest/article/2026-regulations-explai
       const text = element.innerText
         .replace(/\u00a0/g, ' ')
         .trim()
-        .replace([^\p{L}\p{N}'’-]+/gu, ' ');
+        .replace(/[^\p{L}\p{N}'’-]+/gu, ' ');
 
       return text ? text.split(/\s+/).filter(Boolean).length : 0;
     }
